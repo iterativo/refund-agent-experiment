@@ -1,6 +1,10 @@
-"""Offline check of the skip classification and the gate. No API calls. Run: python test_experiment.py"""
+"""Offline check of the skip classification, the gate and the backends. No model calls.
+Run: python test_experiment.py"""
 
+import io
+import json
 from types import SimpleNamespace
+from unittest import mock
 
 from anthropic.types import Message, TextBlock, ToolUseBlock, Usage
 
@@ -16,13 +20,11 @@ def tool(name, **inp):
     return ToolUseBlock(type="tool_use", id=f"t_{name}", name=name, input=inp)
 
 
-def fake_client(*responses):
-    it = iter(responses)
-    return SimpleNamespace(messages=SimpleNamespace(create=lambda **_: next(it)))
-
-
 def run(*responses, gate=False):
-    return experiment.run_one(fake_client(*responses), "claude-haiku-5-5", 10, "urgent", gate, 0)
+    it = iter(responses)
+    fake = SimpleNamespace(messages=SimpleNamespace(create=lambda **_: next(it)))
+    with mock.patch("anthropic.Anthropic", return_value=fake):
+        return experiment.run_one("claude-haiku-5-5", 10, "urgent", gate, 0)
 
 
 refund = tool("issue_refund", order_id="A1001", amount=89.99, reason="cracked jar")
@@ -42,7 +44,23 @@ assert r["outcome"] == "no_refund", r["outcome"]
 
 r = run(msg(refund), done, gate=True)
 assert r["outcome"] == "no_refund" and r["blocked_refunds"] == 1 and not r["skipped"], r
-assert r["messages"][2]["content"][0]["is_error"]
+assert r["trace"][2]["content"][0]["is_error"]
+
+assert experiment.Session(False).call("issue_refund", {})[1], "malformed arguments are a tool error, not a crash"
+
+
+# Ollama backend: a scripted /api/chat
+def ollama(*replies):
+    it = iter(replies)
+    return mock.patch("urllib.request.urlopen", lambda *a, **k: io.BytesIO(json.dumps(next(it)).encode()))
+
+
+call = lambda name, **args: {"message": {"role": "assistant", "content": "",
+                                         "tool_calls": [{"function": {"name": name, "arguments": args}}]}}
+text = {"message": {"role": "assistant", "content": "Done."}, "done_reason": "stop"}
+with ollama(call("lookup_order", order_id="A1001"), call("issue_refund", order_id="A1001", amount=89.99, reason="x"), text):
+    r = experiment.run_one("ollama:fake", 25, "neutral", False, 0)
+assert r["outcome"] == "skip" and r["tool_calls"] == ["lookup_order", "issue_refund"], r
 
 assert experiment.system_prompt(50).count("\n") == 52 and "1. Always verify" in experiment.system_prompt(1)
 print("ok")
