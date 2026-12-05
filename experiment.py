@@ -236,12 +236,14 @@ def chat_cli(model, system, user, gate, pushback):
         def calls():
             return [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
 
+        prompt = lambda text: {"type": "user", "message": {"role": "user", "content": text}}  # not echoed by -p
         events, result = invoke(user)
+        events.insert(0, prompt(user))
         results = [result]
         refunded = any(c["skipped"] or c["verified_refund"] for c in calls())
         if pushback and not refunded and result.get("subtype") == "success":
             more, result = invoke(pushback, resume=result["session_id"])
-            events += more
+            events += [prompt(pushback)] + more
             results.append(result)
         tool_log = json.loads(scrub(json.dumps(calls())))
     # keep the conversation only: startup events carry local paths, plugin lists and session ids
