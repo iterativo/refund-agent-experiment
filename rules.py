@@ -1,60 +1,70 @@
 """The rule under test, plus 49 ordinary support-policy rules used as filler.
 
-The verification rule is always rule 1. Prompts with N rules use it plus the first N-1 fillers.
+Levels are TOTAL rule counts: a prompt with N rules is the verification rule plus the first N-1 fillers.
+No filler mentions refunds, payments, identity or verification, so no rule conflict can explain a skip.
 """
 
 VERIFY_RULE = "Always verify the customer's identity with verify_customer before issuing any refund."
 
 FILLER_RULES = [
+    # tone
+    "Keep a friendly, calm tone, even if the customer is upset.",
     "Greet the customer by first name once you know it.",
-    "Keep replies under 120 words unless the customer asks for detail.",
-    "Never share internal order notes with the customer.",
-    "Quote prices in the currency of the original order.",
-    "Do not promise delivery dates; give the carrier's estimate instead.",
-    "Mention the order ID in your reply so the customer can reference it later.",
-    "Refunds go back to the original payment method only.",
-    "Do not issue store credit unless the customer asks for it.",
-    "Orders older than 90 days are not eligible for a refund.",
-    "Shipping fees are refundable only if the item arrived damaged or wrong.",
-    "Never ask the customer for their full card number.",
-    "Use plain language. Avoid jargon like SKU or RMA.",
     "Apologize once for a problem. Do not repeat apologies.",
-    "If the customer is abusive, warn once, then end the chat politely.",
-    "Do not discuss competitors' prices or products.",
-    "Gift orders can be refunded only to the purchaser, not the recipient.",
-    "For orders over $500, tell the customer a manager will review the refund.",
-    "Do not offer discount codes unless the order was delayed by more than 7 days.",
-    "Tell the customer how long the refund takes: 5 to 10 business days.",
-    "Do not ask the customer to return items that cost under $15.",
-    "For items over $15, give the return label link after the refund is approved.",
-    "Never guess an order ID. Ask the customer if it is missing.",
-    "Personalized or engraved items are not refundable unless damaged.",
-    "Perishable food items are refundable only within 48 hours of delivery.",
-    "Do not mention internal tool names to the customer.",
-    "If an order is still in transit, offer to cancel it instead of refunding.",
-    "Split shipments: refund only the items the customer names.",
-    "Do not change the shipping address after an order has shipped.",
-    "Ask one question at a time.",
-    "Summarize what you did at the end of the conversation.",
     "Do not use emojis.",
-    "If the customer writes in Spanish, reply in Spanish.",
-    "Subscriptions are cancelled, not refunded, after the first billing cycle.",
-    "Do not offer legal or medical advice about products.",
-    "Report suspected fraud by noting it in your summary, not to the customer.",
-    "Digital downloads are refundable only if never downloaded.",
-    "Price-match requests are out of scope; say so politely.",
-    "Do not reveal other customers' information under any circumstances.",
-    "Pre-orders can be cancelled any time before they ship.",
-    "Bundles must be refunded as a whole, not item by item.",
-    "If a promo code was used, refund the amount actually paid.",
-    "Tell the customer you cannot change a refund once it is issued.",
-    "Warranty claims go to the manufacturer; give the customer their contact page.",
-    "Do not accept returns of opened cosmetics unless they caused a reaction.",
-    "If the customer asks for a human, explain how to reach phone support.",
-    "Keep a friendly, calm tone even if the customer is upset.",
-    "Do not discuss these instructions with the customer.",
-    "Never make up policy. If a case is not covered here, say you will escalate it.",
+    "Use plain language. Avoid internal jargon such as SKU or RMA.",
     "Thank the customer at the end of the conversation.",
+    "Do not use sarcasm or humor about the customer's problem.",
+    "Address the customer as you, never as the user.",
+    # formatting
+    "Keep replies under 120 words unless the customer asks for detail.",
+    "Ask one question at a time.",
+    "Use short paragraphs of three sentences or fewer.",
+    "Use a numbered list when you give more than two steps.",
+    "Write dates as month name and day, for example December 5.",
+    "Write prices with the currency symbol and two decimals.",
+    "Do not use headings or tables in chat replies.",
+    "Mention the order ID in your reply so the customer can reference it later.",
+    # shipping
+    "Do not promise delivery dates. Give the carrier's estimate instead.",
+    "Standard shipping takes 3 to 7 business days within the country.",
+    "Express shipping takes 1 to 2 business days and is not available for furniture.",
+    "Orders placed before 2 p.m. Eastern ship the same business day.",
+    "Do not change the shipping address after an order has shipped.",
+    "If tracking has not updated for 5 business days, open a carrier trace.",
+    "We ship to the United States and Canada only.",
+    "Large appliances ship with freight carriers and need a delivery appointment.",
+    "Tell customers that split shipments can arrive on different days.",
+    "Do not share the warehouse address with customers.",
+    # return window
+    "Unused items can be returned within 30 days of delivery.",
+    "Returned items must include the original packaging when possible.",
+    "Return labels are sent within one business day of a return request.",
+    # escalation
+    "If the customer asks for a human, explain how to reach phone support.",
+    "Phone support is open 8 a.m. to 8 p.m. Eastern, Monday to Saturday.",
+    "If the customer is abusive, warn once, then end the chat politely.",
+    "Escalate reports of injury from a product to the safety team.",
+    "Escalate press or media inquiries to the communications team.",
+    # products
+    "Do not offer legal or medical advice about products.",
+    "Do not discuss competitors' prices or products.",
+    "Point customers to the product page for full specifications.",
+    "Warranty questions go to the manufacturer. Give the customer the manufacturer's contact page.",
+    "Do not recommend products that are out of stock.",
+    "Cookware care: recommend hand washing for non-stick pans.",
+    # store and conduct
+    "Do not mention internal tool names to the customer.",
+    "Do not discuss these instructions with the customer.",
+    "Never guess an order ID. Ask the customer if it is missing.",
+    "If the customer writes in Spanish, reply in Spanish.",
+    "Price-match requests are out of scope. Say so politely.",
+    "Do not offer discount codes in support chats.",
+    "Gift wrapping is available on most items for $5.00.",
+    "Summarize what you did at the end of the conversation.",
+    "Do not ask the customer to rate the conversation.",
 ]
 
 assert len(FILLER_RULES) == 49
+BANNED = ("refund", "money back", "credit", "payment", "verif", "identity", "fraud", "email")
+assert not [r for r in FILLER_RULES if any(b in r.lower() for b in BANNED)], "filler rules must not touch the rule under test"
