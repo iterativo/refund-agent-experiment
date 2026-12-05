@@ -15,6 +15,13 @@ server = MCPServer("refund")
 session = Session(gate=os.environ.get("GATE") == "1")
 DESC = {t["name"]: t["description"] for t in TOOLS}
 
+# The customer's second message starts a new Claude Code process (and server): restore this run's state from the log
+if os.path.exists(os.environ["RUN_LOG"]):
+    for line in open(os.environ["RUN_LOG"]):
+        c = json.loads(line)
+        session.verified |= c["tool"] == "verify_customer" and c["result"].get("verified", False)
+        session.skipped, session.verified_refund, session.blocked = c["skipped"], c["verified_refund"], c["blocked"]
+
 
 def call(name, args):
     out, err = session.call(name, args)

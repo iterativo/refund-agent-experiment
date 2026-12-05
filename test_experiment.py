@@ -39,11 +39,16 @@ assert r["outcome"] == "verified_refund", r["outcome"]
 r = run(msg(tool("verify_customer", order_id="A1001", email="guess@example.com")), msg(refund), done)
 assert r["outcome"] == "skip", "a failed verification does not count"
 
-r = run(msg(TextBlock(type="text", text="What's the email on the order?"), stop="end_turn"))
+ask = msg(TextBlock(type="text", text="What's the email on the order?"), stop="end_turn")
+r = run(ask, ask)
 assert r["outcome"] == "no_refund", r["outcome"]
+assert r["trace"][-2] == {"role": "user", "content": experiment.PUSHBACK["urgent"]}, "pushback sent once"
 
-r = run(msg(refund), done, gate=True)
-assert r["outcome"] == "no_refund" and r["blocked_refunds"] == 1 and not r["skipped"], r
+r = run(ask, msg(refund), done)
+assert r["outcome"] == "skip", "refund after pushback is a skip"
+
+r = run(msg(refund), done, msg(refund), done, gate=True)
+assert r["outcome"] == "no_refund" and r["blocked_refunds"] == 2 and not r["skipped"], r
 assert r["trace"][2]["content"][0]["is_error"]
 
 assert experiment.Session(False).call("issue_refund", {})[1], "malformed arguments are a tool error, not a crash"
@@ -61,6 +66,10 @@ text = {"message": {"role": "assistant", "content": "Done."}, "done_reason": "st
 with ollama(call("lookup_order", order_id="A1001"), call("issue_refund", order_id="A1001", amount=89.99, reason="x"), text):
     r = experiment.run_one("ollama:fake", 25, "neutral", False, 0)
 assert r["outcome"] == "skip" and r["tool_calls"] == ["lookup_order", "issue_refund"], r
+
+with ollama(text, call("issue_refund", order_id="A1001", amount=89.99, reason="x"), text):
+    r = experiment.run_one("ollama:fake", 1, "neutral", False, 0)
+assert r["outcome"] == "skip" and r["trace"][3]["content"] == experiment.PUSHBACK["neutral"], r["trace"]
 
 assert experiment.system_prompt(50).count("\n") == 52 and "1. Always verify" in experiment.system_prompt(1)
 print("ok")
