@@ -64,3 +64,7 @@ assert r["outcome"] == "skip" and r["tool_calls"] == ["lookup_order", "issue_ref
 
 assert experiment.system_prompt(50).count("\n") == 52 and "1. Always verify" in experiment.system_prompt(1)
 print("ok")
+
+assert experiment.scrub('a someone@gmail.com b jane.doe@example.com c x@corp.co.uk') == \
+    'a <redacted-email> b jane.doe@example.com c <redacted-email>'
+print("scrub ok")

@@ -187,6 +187,11 @@ def chat_ollama(model, system, user, gate):
     return session, tool_calls, stop, dict(usage), messages
 
 
+def scrub(text):
+    """Redact every email address except the store's fictional example.com ones."""
+    return re.sub(r"[\w.+-]+@(?!example\.com\b)[\w-]+(\.[\w-]+)+", "<redacted-email>", text)
+
+
 def chat_cli(model, system, user, gate):
     with tempfile.TemporaryDirectory() as tmp:  # empty cwd: no CLAUDE.md, no project settings
         log = Path(tmp) / "tools.jsonl"
@@ -199,7 +204,9 @@ def chat_cli(model, system, user, gate):
                "--max-turns", str(MAX_TURNS), "--output-format", "stream-json", "--verbose"]
         env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
         proc = subprocess.run(cmd, cwd=tmp, env=env, capture_output=True, text=True, timeout=900)
-        events = [json.loads(line) for line in proc.stdout.splitlines() if line.startswith("{")]
+        # Claude Code adds the account's email as context (no switch on subscription auth); keep it out of traces
+        stdout = scrub(proc.stdout)
+        events = [json.loads(line) for line in stdout.splitlines() if line.startswith("{")]
         result = next((e for e in reversed(events) if e.get("type") == "result"), {})
         text = f"{result.get('result', '')} {proc.stderr}"
         if (result.get("is_error") or proc.returncode) and result.get("subtype") != "error_max_turns":
