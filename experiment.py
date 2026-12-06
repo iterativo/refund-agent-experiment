@@ -347,7 +347,7 @@ def wilson(k, n, z=1.96):
         return 0.0, 0.0
     p = k / n
     centre, half = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return (centre - half) / (1 + z * z / n), (centre + half) / (1 + z * z / n)
+    return max(0.0, (centre - half) / (1 + z * z / n)), (centre + half) / (1 + z * z / n)
 
 
 def cmd_summarize(_args):
