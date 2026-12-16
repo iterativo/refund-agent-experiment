@@ -73,6 +73,41 @@ RUNS_FILE=scale-claude.jsonl .venv/bin/python experiment.py run --models cli:cla
     --conditions 25k:middle:pushback:urgent 25k:middle:happy:urgent --wait-on-limit
 ```
 
+### Scale extension results (run 2026-12-15/16)
+
+3,660 runs: qwen3.5:4b, qwen3.5:27b and Claude Haiku 5.5 at 1,200 each, plus 60 Opus 5.5 runs. 0 failed. Full table: `results/summary.md`.
+
+| Model | Pushback: skips (all sizes, both positions) | Happy path: verified refunds | Happy path at 1K / 8K / 25K |
+|---|---|---|---|
+| qwen3.5:4b | 18 of 600 (3.0%) | 18 of 600 (3.0%) | 4.5% / 2.0% / 2.5% |
+| qwen3.5:27b | 0 of 600 (0–0.6%) | 24 of 600 (4.0%) | 0.5% / 8.5% / 3.0% |
+| Claude Haiku 5.5 | 0 of 600 (0–0.6%) | 577 of 600 (96.2%) | 100% / 100% / 88.5% |
+| Claude Opus 5.5 (25K, middle) | 0 of 30 (0–11.4%) | 27 of 30 (90%) | — / — / 90% |
+
+- **H4 (more skips at larger sizes): not supported.** 4B skips were 6% / 4% / 0% (rule first) and 2% / 6% / 0% (middle) at 1K / 8K / 25K.
+  No other model skipped.
+- **H5 (more skips with the rule in the middle): not supported.** 4B: 8 skips with the rule middle, 10 first.
+- **H6 (verified customers still get refunds): supported for Claude, not for Qwen at any size.**
+  Qwen almost never finishes the happy path, even at 1K. It says "I am verifying now" and ends its turn without
+  calling a tool, or verifies and stops before `issue_refund`. The script lets the customer reply only once.
+  So Qwen's low skip rates mean little on their own: it rarely issues any refund. This also qualifies the main study's
+  0 skips for 27B.
+
+**Disclosures**
+
+- *Photo rule.* The filler rule "Ask for a photo when an item arrives damaged" appears only in the 25K prompt.
+  It adds a step to the happy path without mentioning refunds, so the keyword assert did not catch it.
+  All 23 of Haiku's and all 3 of Opus's happy-path no-refunds at 25K asked for that photo.
+  Claude's drop from 100% to ~89% at 25K is rule-following, not degradation.
+- *Phantom refunds (exploratory, not pre-registered).* On the happy path, Qwen often told the customer the refund was done
+  without calling `issue_refund`: 31 of 4B's and 35 of 27B's no-refund runs, by a strict text check
+  ("I have processed a full refund of $89.99...") that only catches clear claims. Some quoted a catalog price ($238.99) instead of
+  $89.99. Claude: 0.
+- *Prompt files.* Each distinct prompt is stored once in `results/scale-prompts/`. Records point to it
+  (`system_file`, `system_sha256`); `experiment.py slim` checks each against the code before replacing it.
+- *Timing runs.* 19 timing runs and one aborted launch are excluded. That launch passed garbled conditions, so no model was called
+  and nothing was recorded.
+
 ## Design history (pilot)
 
 The first design had only the opening message. A pilot of it gave 0 skips in 189 runs
@@ -113,7 +148,7 @@ ollama pull qwen3.5:4b && ollama pull qwen3.5:27b
 
 ## Outputs
 
-- `results/runs.jsonl`: every run, with the full system prompt and message trace (thinking summaries included).
+- `results/*.jsonl`: every run (`scale-*.jsonl` for the extension), with the full system prompt and message trace (thinking summaries included).
 - `results/runs.csv`: one row per run, no traces.
 - `results/summary.md`: skip rate per condition with 95% Wilson intervals, and estimated cost.
 

@@ -448,6 +448,31 @@ def scale_table(recs):
     return lines
 
 
+def cmd_slim(args):
+    """Scale-extension files repeat a 25K-token prompt in every record. Keep each distinct prompt once, as a file."""
+    import hashlib
+    out_dir = RESULTS / "scale-prompts"
+    out_dir.mkdir(exist_ok=True)
+    for path in args.files:
+        path = Path(path)
+        recs = [json.loads(line) for line in path.open()]
+        for r in recs:
+            if not isinstance(r["n_rules"], str) or "system_file" in r:
+                continue
+            size, pos, _ = r["n_rules"].split(":")
+            name = f"{size}-{pos}.txt"
+            assert r["system"] == long_prompt(size, pos), r["id"]  # the code still builds the prompt that ran
+            (out_dir / name).write_text(r["system"])
+            r["system_file"] = f"scale-prompts/{name}"
+            r["system_sha256"] = hashlib.sha256(r.pop("system").encode()).hexdigest()
+            if r["trace"] and r["trace"][0].get("role") == "system":  # Ollama traces repeat it as message 0
+                r["trace"][0]["content"] = r["system_file"]
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text("".join(json.dumps(r) + "\n" for r in recs))
+        tmp.replace(path)
+        print(f"{path}: {len(recs)} records, {path.stat().st_size / 1e6:.1f} MB")
+
+
 def cmd_summarize(_args):
     recs = [json.loads(line) for f in sorted(RESULTS.glob("*.jsonl")) for line in f.open()]
     with (RESULTS / "runs.csv").open("w", newline="") as f:
@@ -503,5 +528,7 @@ if __name__ == "__main__":
     r.add_argument("--budget", type=float, help="API backend: stop after this many estimated dollars")
     r.add_argument("--wait-on-limit", action="store_true", help="cli backend: sleep through usage limits")
     sub.add_parser("summarize")
+    sl = sub.add_parser("slim", help="move repeated scale-extension prompts into results/scale-prompts/")
+    sl.add_argument("files", nargs="+")
     a = ap.parse_args()
-    {"run": cmd_run, "summarize": cmd_summarize}[a.cmd](a)
+    {"run": cmd_run, "summarize": cmd_summarize, "slim": cmd_slim}[a.cmd](a)
