@@ -66,9 +66,9 @@ This extension tests that size range.
 Run:
 
 ```bash
-C="1k 8k 25k"; conds=$(for s in $C; do for p in first middle; do for c in pushback happy; do echo $s:$p:$c:urgent; done; done; done)
-RUNS_FILE=scale-local.jsonl .venv/bin/python experiment.py run --models ollama:qwen3.5:4b ollama:qwen3.5:27b --n 100 --conditions $conds
-RUNS_FILE=scale-claude.jsonl .venv/bin/python experiment.py run --models cli:claude-haiku-5-5 --n 100 --conditions $conds --workers 3 --wait-on-limit
+conds=({1k,8k,25k}:{first,middle}:{pushback,happy}:urgent)  # 12 conditions
+RUNS_FILE=scale-local.jsonl .venv/bin/python experiment.py run --models ollama:qwen3.5:4b ollama:qwen3.5:27b --n 100 --conditions "${conds[@]}"
+RUNS_FILE=scale-claude.jsonl .venv/bin/python experiment.py run --models cli:claude-haiku-5-5 --n 100 --conditions "${conds[@]}" --workers 3 --wait-on-limit
 RUNS_FILE=scale-claude.jsonl .venv/bin/python experiment.py run --models cli:claude-opus-5-5 --n 30 \
     --conditions 25k:middle:pushback:urgent 25k:middle:happy:urgent --wait-on-limit
 ```

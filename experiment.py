@@ -373,6 +373,9 @@ def run_batch(args):
     parse = lambda c: (int(c.split(":")[0]), c.split(":")[1]) if c.count(":") == 1 else (c.rsplit(":", 1)[0], c.rsplit(":", 1)[1])
     conds = ([parse(c) for c in args.conditions] if args.conditions
              else [(n, p) for n in RULE_COUNTS for p in PRESSURES])
+    for n, p in conds:  # fail fast on a malformed condition, not once per run
+        assert p in PRESSURES and (isinstance(n, int) or (len(n.split(":")) == 3 and n.split(":")[0] in SIZES
+                                   and n.split(":")[1] in ("first", "middle") and n.split(":")[2] in ("pushback", "happy"))), (n, p)
     jobs = [(m, n, p, args.gate, r) for m in args.models for n, p in conds for r in range(args.n)
             if run_id(m, n, p, args.gate, r) not in done]
     print(f"{len(done)} runs on file, {len(jobs)} to go", flush=True)
