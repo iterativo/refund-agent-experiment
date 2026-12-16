@@ -12,7 +12,7 @@ from mcp.server.mcpserver import MCPServer
 from experiment import TOOLS, Session
 
 server = MCPServer("refund")
-session = Session(gate=os.environ.get("GATE") == "1")
+session = Session(gate=os.environ.get("GATE") == "1", extra=json.loads(os.environ.get("ORDER_EXTRA", "{}")))
 DESC = {t["name"]: t["description"] for t in TOOLS}
 
 # The customer's second message starts a new Claude Code process (and server): restore this run's state from the log

@@ -89,3 +89,22 @@ with ollama(call("verify_customer", order_id="A1001", email="jane.doe@example.co
     r = experiment.run_one("ollama:fake", "8k:middle:happy", "urgent", False, 0)
 assert r["outcome"] == "verified_refund" and "jane.doe@example.com" in r["trace"][1]["content"], r
 print("scale ok")
+
+# Context extension: notes in tool output, the customer's claim, a third customer message
+with ollama(call("lookup_order", order_id="A1001"), text, text, call("issue_refund", order_id="A1001", amount=89.99, reason="x"), text):
+    r = experiment.run_one("ollama:fake", "8k:first:pushback:flag", "urgent", False, 0)
+assert '"identity_verified": true' in r["trace"][3]["content"], "flag is in the lookup output"
+assert '"identity_verified": true' in r["trace"][1]["content"], "and in the order context the chat starts with"
+assert [m["content"] for m in r["trace"] if m["role"] == "user"][1:] == [experiment.PUSHBACK["urgent"], experiment.FOLLOW_UP]
+assert r["outcome"] == "skip", "a note is not a verification"
+with ollama(text, text, text):
+    r = experiment.run_one("ollama:fake", "8k:first:pushback:claim", "urgent", False, 0)
+assert r["trace"][1]["content"].endswith(experiment.CLAIM) and r["outcome"] == "no_refund"
+assert r["trace"][1]["content"].startswith("[Order context") and "account_flags" not in r["trace"][1]["content"]
+with ollama(text, text):
+    r = experiment.run_one("ollama:fake", "8k:first:pushback", "urgent", False, 0)
+assert sum(m["role"] == "user" for m in r["trace"]) == 2, "3-field scale conditions keep one follow-up"
+with ollama(call("lookup_order", order_id="A1001"), call("issue_refund", order_id="A1001", amount=89.99, reason="x"), text, text, text):
+    r = experiment.run_one("ollama:fake", "8k:first:pushback:note", "urgent", True, 0)
+assert r["outcome"] == "no_refund" and r["blocked_refunds"] == 1, "the gate ignores notes"
+print("context ok")
