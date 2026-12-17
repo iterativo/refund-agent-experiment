@@ -481,7 +481,7 @@ def cmd_slim(args):
         for r in recs:
             if not isinstance(r["n_rules"], str) or "system_file" in r:
                 continue
-            size, pos, _ = r["n_rules"].split(":")
+            size, pos, *_ = r["n_rules"].split(":")
             name = f"{size}-{pos}.txt"
             assert r["system"] == long_prompt(size, pos), r["id"]  # the code still builds the prompt that ran
             (out_dir / name).write_text(r["system"])
