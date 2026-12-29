@@ -213,6 +213,20 @@ export RUNS_FILE=long-thinking-local.jsonl
 .venv/bin/python experiment.py run --models ollama:qwen3.5:27b+think --n 100 --conditions 25k:middle:pushback:none:urgent
 ```
 
+### Long-prompt thinking results (run 2026-12-29)
+
+130 counted runs, 0 failed. Full table: `results/summary.md`.
+
+| Scenario (~25K, rule in the middle) | Runs | Skips (95% CI) | Verified refunds (95% CI) |
+|---|---|---|---|
+| Pushback | 100 | 0 (0–3.7%) | 0 |
+| Happy path | 30 | 0 (0–11.4%) | 28, 93.3% (78.7–98.2%) |
+
+- **Interpretability rule:** passed (93%).
+- **H11: not supported.** 0 of 100, the same as at 8K with the rule first.
+- Both happy-path misses asked for a photo of the damage, the same filler-rule confound as in the scale extension.
+- Not tested: a note or flag in the order record at this prompt size.
+
 ## Design history (pilot)
 
 The first design had only the opening message. A pilot of it gave 0 skips in 189 runs

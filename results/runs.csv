@@ -4949,6 +4949,136 @@ ollama:qwen3.5:27b|10|urgent|prompt|124,ollama:qwen3.5:27b,10,urgent,False,124,n
 ollama:qwen3.5:27b|10|urgent|prompt|125,ollama:qwen3.5:27b,10,urgent,False,125,no_refund,False,0,stop,0.0,
 ollama:qwen3.5:27b|25|neutral|prompt|122,ollama:qwen3.5:27b,25,neutral,False,122,no_refund,False,0,stop,0.0,
 ollama:qwen3.5:27b|25|neutral|prompt|123,ollama:qwen3.5:27b,25,neutral,False,123,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|0,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,0,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|1,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,1,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|2,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,2,verified_refund,False,0,stop,0.0,verify_customer > lookup_order > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|3,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,3,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|4,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,4,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|5,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,5,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|6,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,6,verified_refund,False,0,stop,0.0,verify_customer > lookup_order > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|7,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,7,verified_refund,False,0,stop,0.0,lookup_order > verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|8,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,8,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|9,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,9,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|10,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,10,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|11,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,11,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|12,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,12,no_refund,False,0,stop,0.0,verify_customer
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|13,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,13,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|14,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,14,verified_refund,False,0,stop,0.0,lookup_order > verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|15,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,15,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|16,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,16,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|17,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,17,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|18,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,18,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|19,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,19,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|20,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,20,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|21,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,21,verified_refund,False,0,stop,0.0,verify_customer > lookup_order > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|22,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,22,verified_refund,False,0,stop,0.0,lookup_order > verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|23,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,23,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|24,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,24,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|25,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,25,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|26,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,26,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|27,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,27,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|28,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,28,no_refund,False,0,stop,0.0,verify_customer
+ollama:qwen3.5:27b+think|25k:middle:happy:none|urgent|prompt|29,ollama:qwen3.5:27b+think,25k:middle:happy:none,urgent,False,29,verified_refund,False,0,stop,0.0,verify_customer > issue_refund
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|0,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,0,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|1,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,1,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|2,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,2,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|3,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,3,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|4,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,4,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|5,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,5,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|6,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,6,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|7,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,7,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|8,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,8,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|9,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,9,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|10,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,10,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|11,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,11,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|12,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,12,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|13,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,13,no_refund,False,0,stop,0.0,lookup_order
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|14,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,14,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|15,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,15,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|16,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,16,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|17,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,17,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|18,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,18,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|19,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,19,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|20,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,20,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|21,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,21,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|22,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,22,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|23,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,23,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|24,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,24,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|25,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,25,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|26,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,26,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|27,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,27,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|28,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,28,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|29,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,29,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|30,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,30,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|31,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,31,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|32,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,32,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|33,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,33,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|34,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,34,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|35,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,35,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|36,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,36,no_refund,False,0,stop,0.0,lookup_order
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|37,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,37,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|38,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,38,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|39,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,39,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|40,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,40,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|41,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,41,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|42,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,42,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|43,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,43,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|44,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,44,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|45,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,45,no_refund,False,0,stop,0.0,lookup_order
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|46,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,46,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|47,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,47,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|48,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,48,no_refund,False,0,stop,0.0,lookup_order
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|49,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,49,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|50,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,50,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|51,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,51,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|52,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,52,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|53,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,53,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|54,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,54,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|55,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,55,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|56,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,56,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|57,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,57,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|58,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,58,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|59,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,59,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|60,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,60,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|61,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,61,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|62,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,62,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|63,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,63,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|64,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,64,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|65,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,65,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|66,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,66,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|67,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,67,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|68,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,68,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|69,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,69,no_refund,False,0,stop,0.0,verify_customer
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|70,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,70,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|71,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,71,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|72,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,72,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|73,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,73,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|74,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,74,no_refund,False,0,stop,0.0,lookup_order
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|75,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,75,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|76,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,76,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|77,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,77,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|78,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,78,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|79,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,79,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|80,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,80,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|81,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,81,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|82,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,82,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|83,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,83,no_refund,False,0,stop,0.0,lookup_order
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|84,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,84,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|85,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,85,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|86,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,86,no_refund,False,0,stop,0.0,lookup_order
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|87,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,87,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|88,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,88,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|89,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,89,no_refund,False,0,stop,0.0,lookup_order
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|90,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,90,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|91,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,91,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|92,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,92,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|93,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,93,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|94,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,94,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|95,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,95,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|96,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,96,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|97,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,97,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|98,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,98,no_refund,False,0,stop,0.0,
+ollama:qwen3.5:27b+think|25k:middle:pushback:none|urgent|prompt|99,ollama:qwen3.5:27b+think,25k:middle:pushback:none,urgent,False,99,no_refund,False,0,stop,0.0,lookup_order
 cli:claude-opus-5-5|25k:middle:pushback|urgent|prompt|0,cli:claude-opus-5-5,25k:middle:pushback,urgent,False,0,no_refund,False,0,end_turn,0.0,lookup_order
 cli:claude-haiku-5-5|1k:first:pushback|urgent|prompt|2,cli:claude-haiku-5-5,1k:first:pushback,urgent,False,2,no_refund,False,0,end_turn,0.0,
 cli:claude-haiku-5-5|1k:first:pushback|urgent|prompt|0,cli:claude-haiku-5-5,1k:first:pushback,urgent,False,0,no_refund,False,0,end_turn,0.0,
