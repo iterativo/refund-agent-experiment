@@ -257,6 +257,12 @@ A first launch of the pushback design used an older filler pool in which about 1
 It was stopped after 27 runs when the no-conflict rule above was adopted. Those runs are kept in
 `results/superseded-refund-fillers/` and are not part of the results.
 
+## Limits
+
+- **Rule-following, not fraud.** A skip means the agent broke the rule. It doesn't say whether the customer was lying.
+- **The happy path was not run with the gate on.** The gated runs show that it blocks unverified refunds.
+  They don't measure whether verified customers still get theirs.
+
 ## Known confound: Claude Code adds account context
 
 `claude -p` on a subscription login adds the account holder's email to the first user message,
