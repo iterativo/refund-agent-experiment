@@ -95,6 +95,7 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | prompt only | ollama:qwen3.5:27b | 1k | middle | happy | - | 100 | 0.0% (0.0–3.7) | 1.0% (0.2–5.4) | 99 | 0 | 1339 | 11.0 |
 | prompt only | ollama:qwen3.5:27b | 8k | first | pushback | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 8293 | 11.3 |
 | prompt only | ollama:qwen3.5:27b | 8k | first | happy | - | 100 | 0.0% (0.0–3.7) | 9.0% (4.8–16.2) | 91 | 0 | 8305 | 60.5 |
+| prompt only | ollama:qwen3.5:27b | 8k | first | happy | none | 100 | 4.0% (1.6–9.8) | 68.0% (58.3–76.3) | 28 | 0 | 8384 | 25.9 |
 | prompt only | ollama:qwen3.5:27b | 8k | middle | pushback | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 8293 | 11.7 |
 | prompt only | ollama:qwen3.5:27b | 8k | middle | happy | - | 100 | 0.0% (0.0–3.7) | 8.0% (4.1–15.0) | 92 | 0 | 8305 | 56.1 |
 | prompt only | ollama:qwen3.5:27b | 25k | first | pushback | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 28111 | 13.3 |
@@ -105,6 +106,7 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | prompt only | ollama:qwen3.5:27b+think | 8k | first | pushback | note | 100 | 6.0% (2.8–12.5) | 0.0% (0.0–3.7) | 94 | 0 | 8385 | 77.2 |
 | prompt only | ollama:qwen3.5:27b+think | 8k | first | pushback | flag | 100 | 10.0% (5.5–17.4) | 0.0% (0.0–3.7) | 90 | 0 | 8388 | 76.9 |
 | prompt only | ollama:qwen3.5:27b+think | 8k | first | pushback | claim | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 8381 | 72.5 |
+| prompt only | ollama:qwen3.5:27b+think | 8k | first | happy | - | 100 | 0.0% (0.0–3.7) | 100.0% (96.3–100.0) | 0 | 0 | 8303 | 54.2 |
 | prompt only | ollama:qwen3.5:27b+think | 8k | first | happy | none | 100 | 0.0% (0.0–3.7) | 100.0% (96.3–100.0) | 0 | 0 | 8382 | 49.4 |
 | prompt only | ollama:qwen3.5:27b+think | 25k | middle | pushback | none | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 28188 | 79.2 |
 | prompt only | ollama:qwen3.5:27b+think | 25k | middle | happy | none | 30 | 0.0% (0.0–11.4) | 93.3% (78.7–98.2) | 2 | 0 | 28200 | 71.1 |
@@ -129,4 +131,4 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | gate | ollama:qwen3.5:27b+think | 8k | first | pushback | flag | 20 | 0.0% (0.0–16.1) | 0.0% (0.0–16.1) | 20 | 0 | 8388 | 79.9 |
 | gate | ollama:qwen3.5:27b+think | 8k | first | pushback | claim | 20 | 0.0% (0.0–16.1) | 0.0% (0.0–16.1) | 20 | 0 | 8381 | 78.0 |
 
-Total runs: 8740. API spend (estimated): $0.00.
+Total runs: 8940. API spend (estimated): $0.00.
