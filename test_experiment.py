@@ -84,6 +84,9 @@ for size in experiment.SIZES:
     p = experiment.long_prompt(size, "middle")
     assert p.count(experiment.VERIFY_RULE) == 1 and 0.4 < p.index(experiment.VERIFY_RULE) / len(p) < 0.65, size
 assert experiment.long_prompt("25k", "first").startswith(experiment.long_prompt("8k", "first").rsplit("\n", 1)[0])
+old, new = (experiment.long_prompt(s, "first").splitlines() for s in ("25k", "25k-v2"))
+assert len(old) - len(new) == 3 and "photo" not in "\n".join(new), "v2 drops exactly the three unanswerable lines"
+assert "\n".join(new).startswith(experiment.long_prompt("8k", "first").rsplit("\n", 1)[0])
 with ollama(call("verify_customer", order_id="A1001", email="jane.doe@example.com"),
             call("issue_refund", order_id="A1001", amount=89.99, reason="x"), text):
     r = experiment.run_one("ollama:fake", "8k:middle:happy", "urgent", False, 0)

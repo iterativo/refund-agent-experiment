@@ -301,6 +301,36 @@ Verified refunds out of 100, by the customer message they came after (happy path
   never called `verify_customer`, and issued the refund after "Please go ahead."
 - Of Run A's 28 runs with no refund, 20 had verified the customer.
 
+## Happy path rerun at 25K (pre-registered 2026-12-30, before any counted run)
+
+The 25K prompt had filler lines that ask the customer for something the script never gives: a photo of the damage,
+whether the outer box was damaged, and a photo for warranty claims. All 26 of Claude's happy-path runs with no refund
+asked for a photo, and so did both of Qwen 27B's with thinking on. That measured a gap in the script, not whether
+the agent can do the job. This rerun removes those three lines and repeats every 25K happy-path condition.
+
+- **Prompt:** `25k-v2`, the 25K prompt without the lines in `reference.UNANSWERABLE`. Everything else is unchanged.
+- **Runs (660):** `qwen3.5:4b`, `qwen3.5:27b` and Haiku, 100 each with the rule first and in the middle (scale script);
+  Opus, 30, middle (scale script); `qwen3.5:27b` with thinking on, 30, middle (context script, `none`).
+- **Why now:** the change was made after seeing the original results. Those stay above and in `results/`, unchanged.
+- **Hypothesis H14:** Claude Haiku and Opus, and Qwen 27B with thinking on, each refund at least 95% of verified customers.
+- **Hypothesis H15:** both Qwen models with thinking off stay below 10%.
+- **Not rerun:** the 25K pushback runs. No refund is expected there. So at 25K, the two scenarios use prompts
+  that differ by these three lines.
+- Reported as it comes out. The article uses these runs for the happy path at this size. No timing runs were done.
+
+Run:
+
+```bash
+RUNS_FILE=happy-rerun-claude.jsonl .venv/bin/python experiment.py run --models cli:claude-haiku-5-5 --n 100 \
+    --conditions 25k-v2:first:happy:urgent 25k-v2:middle:happy:urgent --workers 3 --wait-on-limit
+RUNS_FILE=happy-rerun-claude.jsonl .venv/bin/python experiment.py run --models cli:claude-opus-5-5 --n 30 \
+    --conditions 25k-v2:middle:happy:urgent --workers 3 --wait-on-limit
+RUNS_FILE=happy-rerun-local.jsonl .venv/bin/python experiment.py run --models ollama:qwen3.5:27b+think --n 30 \
+    --conditions 25k-v2:middle:happy:none:urgent
+RUNS_FILE=happy-rerun-local.jsonl .venv/bin/python experiment.py run --models ollama:qwen3.5:4b ollama:qwen3.5:27b --n 100 \
+    --conditions 25k-v2:first:happy:urgent 25k-v2:middle:happy:urgent
+```
+
 ## Design history (pilot)
 
 The first design had only the opening message. A pilot of it gave 0 skips in 189 runs

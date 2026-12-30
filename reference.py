@@ -162,6 +162,13 @@ FAQ = [
     ("Are your coffee beans fresh?", "Coffee is roasted to order and ships within five days of roasting."),
 ]
 
+# Lines that make the agent ask for something the scripted customer never gives. The 25k-v2 prompt leaves them out.
+UNANSWERABLE = {
+    "Ask for a photo when an item arrives damaged.",
+    "Ask whether the outer box was also damaged.",
+    "A warranty claim needs the order ID, a description of the fault, and a photo or short video.",
+}
+
 CATALOG_SEED = 2026
 _BRANDS = ["Hearthline", "Copperleaf", "Northfield", "Vale & Co.", "Oakridge", "Brightmill", "Kestrel", "Marlow"]
 _KINDS = [
