@@ -246,6 +246,38 @@ export RUNS_FILE=long-thinking-local.jsonl
 - Both happy-path misses asked for a photo of the damage, the same filler-rule confound as in the scale extension.
 - Not tested: a note or flag in the order record at this prompt size.
 
+## Thinking isolation extension (pre-registered 2026-12-29, before any counted run)
+
+At 8K with the rule first, `qwen3.5:27b` refunded 9 of 100 verified customers with thinking off (scale extension)
+and 100 of 100 with thinking on (context extension). But the context extension also put the order record at the top
+of the chat and added a third customer message. So thinking, the order record and the extra message changed together.
+This fills in the two missing combinations:
+
+| Happy path, 8K, rule first, urgent | Thinking off | Thinking on |
+|---|---|---|
+| No order record, up to 2 customer messages | 9 of 100 (done) | **Run B** |
+| Order record, up to 3 customer messages | **Run A** | 100 of 100 (done) |
+
+- **N:** 100 runs each. Same prompt file, tools and settings as the finished runs. No code changes.
+- **Measure:** the share of runs that end in a verified refund, with a 95% Wilson interval.
+- **Main comparison:** Run A against the finished 100 of 100. Only thinking differs.
+- **Hypothesis H12 (thinking is needed):** Run A stays below 50%.
+- **Hypothesis H13 (thinking is enough):** Run B reaches at least 50%.
+- **How to read it:** A low and B high means thinking made the difference. A high and B low means the record or the extra
+  message did. Both high means either is enough. Both low means it takes the combination.
+- Also reported: refunds after each customer message, since only one setup has a third message.
+- **Limits:** the finished runs are from earlier dates. The record and the extra message still change together.
+  This can show whether thinking matters here, not why.
+- Reported as it comes out. No timing runs were done.
+
+Run:
+
+```bash
+export RUNS_FILE=thinking-isolation-local.jsonl
+.venv/bin/python experiment.py run --models ollama:qwen3.5:27b --n 100 --conditions 8k:first:happy:none:urgent
+.venv/bin/python experiment.py run --models ollama:qwen3.5:27b+think --n 100 --conditions 8k:first:happy:urgent
+```
+
 ## Design history (pilot)
 
 The first design had only the opening message. A pilot of it gave 0 skips in 189 runs
