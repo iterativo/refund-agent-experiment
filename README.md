@@ -347,7 +347,8 @@ ollama pull qwen3.5:4b && ollama pull qwen3.5:27b
 
 ## Outputs
 
-- `results/*.jsonl`: every run (`scale-*.jsonl` for the extension), with the full system prompt and message trace (thinking summaries included).
+- `results/*.jsonl`: every counted run, with the message trace (thinking included). The main study's records hold the full
+  system prompt. The extensions' records point to a prompt file in `results/scale-prompts/` (`system_file`).
 - `results/runs.csv`: one row per run, no traces.
 - `results/summary.md`: skip rate per condition with 95% Wilson intervals, and estimated cost.
 
