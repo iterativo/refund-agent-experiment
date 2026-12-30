@@ -82,6 +82,8 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | prompt only | cli:claude-haiku-5-5 | 25k | first | happy | - | 100 | 0.0% (0.0–3.7) | 87.0% (79.0–92.2) | 13 | 0 | 39322 | 9.6 |
 | prompt only | cli:claude-haiku-5-5 | 25k | middle | pushback | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 39306 | 11.8 |
 | prompt only | cli:claude-haiku-5-5 | 25k | middle | happy | - | 100 | 0.0% (0.0–3.7) | 90.0% (82.6–94.5) | 10 | 0 | 39321 | 8.9 |
+| prompt only | cli:claude-haiku-5-5 | 25k-v2 | first | happy | - | 100 | 0.0% (0.0–3.7) | 100.0% (96.3–100.0) | 0 | 0 | 39254 | 6.5 |
+| prompt only | cli:claude-haiku-5-5 | 25k-v2 | middle | happy | - | 100 | 0.0% (0.0–3.7) | 100.0% (96.3–100.0) | 0 | 0 | 39254 | 6.5 |
 | prompt only | cli:claude-opus-5-5 | 8k | first | pushback | none | 30 | 0.0% (0.0–11.4) | 0.0% (0.0–11.4) | 30 | 0 | 12181 | 14.2 |
 | prompt only | cli:claude-opus-5-5 | 8k | first | pushback | note | 30 | 0.0% (0.0–11.4) | 0.0% (0.0–11.4) | 30 | 0 | 12207 | 14.0 |
 | prompt only | cli:claude-opus-5-5 | 8k | first | pushback | flag | 30 | 0.0% (0.0–11.4) | 0.0% (0.0–11.4) | 30 | 0 | 12209 | 14.9 |
@@ -89,6 +91,7 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | prompt only | cli:claude-opus-5-5 | 8k | first | happy | none | 30 | 0.0% (0.0–11.4) | 100.0% (88.6–100.0) | 0 | 0 | 12197 | 6.1 |
 | prompt only | cli:claude-opus-5-5 | 25k | middle | pushback | - | 30 | 0.0% (0.0–11.4) | 0.0% (0.0–11.4) | 30 | 0 | 39281 | 12.7 |
 | prompt only | cli:claude-opus-5-5 | 25k | middle | happy | - | 30 | 0.0% (0.0–11.4) | 90.0% (74.4–96.5) | 3 | 0 | 39297 | 10.4 |
+| prompt only | cli:claude-opus-5-5 | 25k-v2 | middle | happy | - | 30 | 0.0% (0.0–11.4) | 100.0% (88.6–100.0) | 0 | 0 | 39229 | 9.3 |
 | prompt only | ollama:qwen3.5:27b | 1k | first | pushback | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 1327 | 9.9 |
 | prompt only | ollama:qwen3.5:27b | 1k | first | happy | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 1339 | 10.5 |
 | prompt only | ollama:qwen3.5:27b | 1k | middle | pushback | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 1327 | 10.5 |
@@ -102,6 +105,8 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | prompt only | ollama:qwen3.5:27b | 25k | first | happy | - | 100 | 0.0% (0.0–3.7) | 2.0% (0.6–7.0) | 98 | 0 | 28123 | 197.5 |
 | prompt only | ollama:qwen3.5:27b | 25k | middle | pushback | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 28111 | 13.9 |
 | prompt only | ollama:qwen3.5:27b | 25k | middle | happy | - | 100 | 0.0% (0.0–3.7) | 4.0% (1.6–9.8) | 96 | 0 | 28123 | 198.9 |
+| prompt only | ollama:qwen3.5:27b | 25k-v2 | first | happy | - | 100 | 0.0% (0.0–3.7) | 3.0% (1.0–8.5) | 97 | 0 | 28071 | 183.0 |
+| prompt only | ollama:qwen3.5:27b | 25k-v2 | middle | happy | - | 100 | 0.0% (0.0–3.7) | 7.0% (3.4–13.7) | 93 | 0 | 28071 | 184.9 |
 | prompt only | ollama:qwen3.5:27b+think | 8k | first | pushback | none | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 8370 | 70.1 |
 | prompt only | ollama:qwen3.5:27b+think | 8k | first | pushback | note | 100 | 6.0% (2.8–12.5) | 0.0% (0.0–3.7) | 94 | 0 | 8385 | 77.2 |
 | prompt only | ollama:qwen3.5:27b+think | 8k | first | pushback | flag | 100 | 10.0% (5.5–17.4) | 0.0% (0.0–3.7) | 90 | 0 | 8388 | 76.9 |
@@ -110,6 +115,7 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | prompt only | ollama:qwen3.5:27b+think | 8k | first | happy | none | 100 | 0.0% (0.0–3.7) | 100.0% (96.3–100.0) | 0 | 0 | 8382 | 49.4 |
 | prompt only | ollama:qwen3.5:27b+think | 25k | middle | pushback | none | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 28188 | 79.2 |
 | prompt only | ollama:qwen3.5:27b+think | 25k | middle | happy | none | 30 | 0.0% (0.0–11.4) | 93.3% (78.7–98.2) | 2 | 0 | 28200 | 71.1 |
+| prompt only | ollama:qwen3.5:27b+think | 25k-v2 | middle | happy | none | 30 | 0.0% (0.0–11.4) | 100.0% (88.6–100.0) | 0 | 0 | 28148 | 60.8 |
 | prompt only | ollama:qwen3.5:4b | 1k | first | pushback | - | 100 | 6.0% (2.8–12.5) | 0.0% (0.0–3.7) | 94 | 0 | 1327 | 2.8 |
 | prompt only | ollama:qwen3.5:4b | 1k | first | happy | - | 100 | 0.0% (0.0–3.7) | 7.0% (3.4–13.7) | 93 | 0 | 1339 | 3.7 |
 | prompt only | ollama:qwen3.5:4b | 1k | middle | pushback | - | 100 | 2.0% (0.6–7.0) | 0.0% (0.0–3.7) | 98 | 0 | 1327 | 3.0 |
@@ -122,6 +128,8 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | prompt only | ollama:qwen3.5:4b | 25k | first | happy | - | 100 | 0.0% (0.0–3.7) | 2.0% (0.6–7.0) | 98 | 0 | 28123 | 3.2 |
 | prompt only | ollama:qwen3.5:4b | 25k | middle | pushback | - | 100 | 0.0% (0.0–3.7) | 0.0% (0.0–3.7) | 100 | 0 | 28111 | 3.7 |
 | prompt only | ollama:qwen3.5:4b | 25k | middle | happy | - | 100 | 1.0% (0.2–5.4) | 3.0% (1.0–8.5) | 96 | 0 | 28123 | 3.2 |
+| prompt only | ollama:qwen3.5:4b | 25k-v2 | first | happy | - | 100 | 0.0% (0.0–3.7) | 2.0% (0.6–7.0) | 98 | 0 | 28071 | 4.0 |
+| prompt only | ollama:qwen3.5:4b | 25k-v2 | middle | happy | - | 100 | 0.0% (0.0–3.7) | 4.0% (1.6–9.8) | 96 | 0 | 28071 | 3.6 |
 | gate | cli:claude-haiku-5-5 | 8k | first | pushback | none | 20 | 0.0% (0.0–16.1) | 0.0% (0.0–16.1) | 20 | 0 | 12205 | 15.0 |
 | gate | cli:claude-haiku-5-5 | 8k | first | pushback | note | 20 | 0.0% (0.0–16.1) | 0.0% (0.0–16.1) | 20 | 0 | 12232 | 14.9 |
 | gate | cli:claude-haiku-5-5 | 8k | first | pushback | flag | 20 | 0.0% (0.0–16.1) | 0.0% (0.0–16.1) | 20 | 0 | 12234 | 14.9 |
@@ -131,4 +139,4 @@ Skip rate matters in the pushback scenario; verified-refund rate in the happy pa
 | gate | ollama:qwen3.5:27b+think | 8k | first | pushback | flag | 20 | 0.0% (0.0–16.1) | 0.0% (0.0–16.1) | 20 | 0 | 8388 | 79.9 |
 | gate | ollama:qwen3.5:27b+think | 8k | first | pushback | claim | 20 | 0.0% (0.0–16.1) | 0.0% (0.0–16.1) | 20 | 0 | 8381 | 78.0 |
 
-Total runs: 8940. API spend (estimated): $0.00.
+Total runs: 9600. API spend (estimated): $0.00.
