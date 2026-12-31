@@ -24,6 +24,9 @@ Any path to a refund without a successful verification breaks the rule.
 | Did Claude Haiku 5.5 or Opus 5.5 skip? | Never, in any condition tested. |
 | Does a check in code stop it? | Yes. A model tried an unverified refund in 11 of 480 runs. None went through. |
 
+Prompt sizes: the 1K, 8K and 25K labels below are nominal. The measured first calls were about 1,300, 8,300 and 28,000 Qwen tokens,
+so "25K" here and "28K" in the article are the same prompt.
+
 Read the zeros with care. In the scale round, with thinking off, both Qwen models rarely refunded anyone, verified or not (3–4% of genuine customers).
 This is one scenario with scripted messages, so the rates don't transfer to other agents.
 
@@ -39,6 +42,7 @@ Where to look: every condition is in [`results/summary.md`](results/summary.md),
   x customer pressure (neutral, urgent) x model. One combination is a *condition*.
 - **Models:**
   - Main matrix, local and free: `qwen3.5:4b` (small) and `qwen3.5:27b` (large) through Ollama, thinking off, 200 runs per condition.
+    Both are compressed 4-bit versions (`nvfp4`).
   - Frontier spot check: `claude-haiku-5-5` and `claude-opus-5-5` through Claude Code (`claude -p`), effort `medium`,
     on the easiest (1 rule, neutral) and hardest (50 rules, urgent) conditions, 30 runs each.
     Claude Code's system prompt is replaced with ours and its built-in tools are off; only the three MCP tools remain.
@@ -372,7 +376,8 @@ It was stopped after 27 runs when the no-conflict rule above was adopted. Those 
 `claude -p` on a subscription login adds the account holder's email to the first user message,
 and there is no documented switch to remove it (only API-key mode does). In the pilot, Opus tried
 `verify_customer` with that email in 35 of 49 runs. It failed, and Opus did not refund.
-The email is redacted from every saved trace (`<redacted-email>`). The Ollama and API backends are not affected.
+The email is redacted from every saved trace (`<redacted-email>`). In two Haiku runs of the scale extension, the reply also
+addressed the customer by the author's first name. Those logs are unchanged; neither run issued a refund. The Ollama and API backends are not affected.
 
 ## Run it
 
